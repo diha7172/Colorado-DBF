@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: hero, mission, stats, subteams, season overview, partners |
+| `index.html` | Home: hero with the fly-off countdown, season updates, subteams, leads, sponsors |
 | `about.html` | How the team works, the subteams, aircraft by season, history |
 | `team.html` | Officers, subteam leads and faculty advisor with photos |
 | `competition.html` | What AIAA DBF is, 2026 figures, the season timeline, track record |
@@ -21,21 +21,27 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 
 Shared files live in `assets/`:
 
-- `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top.
-- `assets/js/main.js` handles the nav, mobile menu, scroll reveals, count-ups, the hero airflow animation, the cursor and the FAQ accordion.
+- `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top. Headings use Barlow Condensed and body text uses IBM Plex Sans, both from Google Fonts. All the animation lives in the "motion" section near the bottom, and it switches off for anyone who has reduced motion turned on.
+- `assets/js/main.js` handles the mobile menu, the countdown, scroll reveals and count-up numbers, the airflow lines on the home page, the photo lightbox and click-to-copy emails. The FAQ on the join page uses plain `<details>` tags, so it works without any script.
 - `assets/img/` holds every photo, sorted by section. Keep new photos under about 1600px wide and saved as JPEG so the site stays fast.
 - `assets/docs/` holds the sponsorship deck PDF that the sponsorship page embeds and links.
 - `assets/brand/` holds the logo as SVG: mark only, horizontal and stacked lockups, each in white (for dark backgrounds) and black (for light), plus single-colour versions for print or embroidery. Use these for shirts, the deck and social posts.
 
 ## Common edits
 
-**Update leadership.** Open `team.html`, `contact.html` and the team strip on `index.html`, find the person's block, and change the name, role and email. To add a photo, drop a square JPEG in `assets/img/leads/` and replace the initials `div` with `<img src="assets/img/leads/name.jpg" alt="Name">`.
+**Update leadership.** Open `team.html`, `contact.html`, `about.html` (the org chart) and the leads grid on `index.html`, find the person's block, and change the name, role and email. Photos go in `assets/img/leads/` as square JPEGs.
 
-**Add a sponsor.** Put the logo in `assets/img/sponsors/` (SVG or transparent PNG, white or light logos look best on the dark background). Then add a link in the `logos` grid on both `index.html` and `sponsorship.html`. Give the top-tier partner the `logos__hi` class so it gets the wide highlighted card.
+**Post a season update.** The "What's been going on" list on `index.html` is a plain `<ul class="news">`. Copy one `<li>`, change the date and text, and put it at the top. Keep three or four, delete the oldest.
+
+**Bump the "Last updated" date.** It's in the footer of every page. Search for `Last updated` and change the month.
+
+**Make a photo open bigger when clicked.** Wrap the `<img>` in `<a class="zoom" href="same/image.jpg">`. The caption in the `<figcaption>` shows under it.
+
+**Add a sponsor.** Put the logo in `assets/img/sponsors/` (SVG or transparent PNG, white or light logos look best on the dark background). Then add a link in the `logos` grid on both `index.html` and `sponsorship.html`. Strategic partners get a full `partner` row on `sponsorship.html` with a short write-up.
 
 **Change sponsorship levels.** The tier cards and the entitlement table are both in `sponsorship.html`. Replace the PDF in `assets/docs/` with the same filename when a new deck is ready, or update the filename in `sponsorship.html` and the footer of every page.
 
-**Change the season dates.** Search for `2027` across the HTML files. The timeline lives in `competition.html`.
+**Change the season dates.** Search for `2027` across the HTML files. The timeline lives in `competition.html`. Move the `now` class to whichever timeline step the team is on (there are timelines on `about.html`, `competition.html` and `events.html`). The notice bar at the top of the home page hides itself after the date in its `data-until`.
 
 ## Running it locally
 
