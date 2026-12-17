@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 
 Shared files live in `assets/`:
 
-- `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top. Headings use Barlow Condensed and body text uses IBM Plex Sans, both from Google Fonts. All the animation lives in the "motion" section near the bottom, and it switches off for anyone who has reduced motion turned on.
+- `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top. Headings use Archivo (narrowed with `font-stretch`), body text uses IBM Plex Sans and small labels use IBM Plex Mono, all from Google Fonts. Add `section--paper` to any `<section>` to flip it to the light cream colour; everything inside adapts on its own. The animation lives in the "motion" section near the bottom. It's kept to the hero, photos opening up as you scroll to them, and the timelines, and it switches off for anyone who has reduced motion turned on.
 - `assets/js/main.js` handles the mobile menu, the countdown, scroll reveals and count-up numbers, the airflow lines on the home page, the photo lightbox and click-to-copy emails. The FAQ on the join page uses plain `<details>` tags, so it works without any script.
 - `assets/img/` holds every photo, sorted by section. Keep new photos under about 1600px wide and saved as JPEG so the site stays fast.
 - `assets/docs/` holds the sponsorship deck PDF that the sponsorship page embeds and links.
