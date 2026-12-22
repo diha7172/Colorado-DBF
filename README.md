@@ -25,7 +25,7 @@ Shared files live in `assets/`:
 - `assets/js/main.js` handles the mobile menu, the countdown, scroll reveals and count-up numbers, the airflow lines on the home page, the photo lightbox and click-to-copy emails. The FAQ on the join page uses plain `<details>` tags, so it works without any script.
 - `assets/js/home.js` is only for the home page. It brings the headline in letter by letter and draws the 3D plane next to the subteam list. On a computer that section locks in place while you scroll through the subteams, on phones the plane just turns. The `poses` list near the bottom sets what the plane does for each subteam, in the same order as the list in `index.html`. It's a generic plane, so nothing about our current design is on the site. Keep it that way.
 - `assets/js/vendor/` holds [GSAP](https://gsap.com) 3.15.1 with its ScrollTrigger and SplitText plugins, which `home.js` needs. It's free to use under their standard license. Don't edit these files, replace them if you want a newer version.
-- `assets/img/` holds every photo, sorted by section. Keep new photos under about 1600px wide and saved as JPEG so the site stays fast.
+- `assets/img/` holds every photo, sorted by section. Keep new photos under about 1600px wide and saved as JPEG so the site stays fast. Each photo also has smaller copies next to it (`photo-480w.jpg`, `photo-800w.jpg` and so on, or `-160w` and `-400w` for headshots) so phones don't download the full size file. After adding or replacing a photo, run `python3 tools/resize_images.py` from the repo root to make them (it needs Pillow: `pip install pillow`).
 - `assets/docs/` holds the sponsorship deck PDF that the sponsorship page embeds and links.
 - `assets/brand/` holds the logo as SVG: mark only, horizontal and stacked lockups, each in white (for dark backgrounds) and black (for light), plus single-colour versions for print or embroidery. Use these for shirts, the deck and social posts.
 
@@ -36,6 +36,8 @@ Shared files live in `assets/`:
 **Post a season update.** The "Season updates" list on `index.html` is a plain `<ul class="news">`. Copy one `<li>`, change the date and text, and put it at the top. Keep three or four, delete the oldest.
 
 **Bump the "Last updated" date.** It's in the footer of every page. Search for `Last updated` and change the month.
+
+**Add a photo to a page.** Copy an `<img>` tag from the same kind of spot on any page (a hero, a gallery, a headshot) and change the file names in `src` and `srcset` and the `width` and `height` to the new photo's real size. The `sizes` value tells the browser how wide the photo shows, so keep the one from the spot you copied. A plain `<img src="...">` still works, it's just slower on phones.
 
 **Make a photo open bigger when clicked.** Wrap the `<img>` in `<a class="zoom" href="same/image.jpg">`. The caption in the `<figcaption>` shows under it.
 
