@@ -14,10 +14,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=3b9d52e1">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=7e9bd65a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,7 +42,7 @@
   <canvas class="hero__flow" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1><span class="ln"><span>Colorado</span></span><span class="ln"><span>Design Build</span></span><span class="ln"><span class="hl">Fly</span></span></h1>
+      <h1><span class="ln"><span>Colorado</span></span> <span class="ln"><span>Design Build</span></span> <span class="ln"><span class="hl">Fly</span></span></h1>
       <p>We're CU Boulder's team for the AIAA Design/Build/Fly competition. Every year AIAA puts out new rules, and we design, build and fly a brand new RC plane to match them. Anyone can join and you don't need any experience.</p>
       <div class="buttons">
         <a class="btn" href="join.html">Join the team</a>
@@ -110,7 +109,7 @@
 </section>
 
 <section class="section" id="subteams">
-  <div class="wrap">
+  <div class="wrap hangar">
     <div class="head-row">
       <div>
         <h2>Pick a subteam</h2>
@@ -118,6 +117,10 @@
       </div>
       <a class="btn btn--line btn--small" href="about.html#subteams">What each one does</a>
     </div>
+    <figure class="rig">
+      <canvas aria-hidden="true"></canvas>
+      <figcaption>Just a simple drawing to show who works on what. It's not our real 2027 plane.</figcaption>
+    </figure>
     <div class="subteams" data-anim="list">
       <a href="about.html#aerodynamics"><img src="assets/img/subteams/aerodynamics.jpg" alt="" loading="lazy"><div><h3>Aerodynamics</h3><p>Wings, sizing, stability, propulsion and the mission sim that tells us what to build.</p></div></a>
       <a href="about.html#structures"><img src="assets/img/subteams/structures.jpg" alt="" loading="lazy"><div><h3>Structures and Mission</h3><p>The airframe, plus the payload bays and mechanisms that actually score points.</p></div></a>
@@ -264,5 +267,9 @@
   </div>
 </footer>
 <script src="assets/js/main.js?v=7e41c09a" defer></script>
+<script src="assets/js/vendor/gsap.min.js?v=3.15.1" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
+<script src="assets/js/vendor/SplitText.min.js?v=3.15.1" defer></script>
+<script src="assets/js/home.js?v=c0bf22fb" defer></script>
 </body>
 </html>
