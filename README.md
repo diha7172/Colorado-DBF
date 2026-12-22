@@ -21,8 +21,10 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 
 Shared files live in `assets/`:
 
-- `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top. Headings use Archivo (narrowed with `font-stretch`), body text uses IBM Plex Sans and small labels use IBM Plex Mono, all from Google Fonts. Add `section--paper` to any `<section>` to flip it to the light cream colour; everything inside adapts on its own. The animation lives in the "motion" section near the bottom. It's kept to the hero, photos opening up as you scroll to them, and the timelines, and it switches off for anyone who has reduced motion turned on.
+- `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top. Headings use Archivo (narrowed with `font-stretch`), body text uses IBM Plex Sans and small labels use IBM Plex Mono. The font files are in `assets/fonts/`, so nothing loads from Google. Add `section--paper` to any `<section>` to flip it to the light cream colour; everything inside adapts on its own. The animation lives in the "motion" section near the bottom. It's kept to the hero, photos opening up as you scroll to them, the timelines and the 3D plane on the home page, and it switches off for anyone who has reduced motion turned on.
 - `assets/js/main.js` handles the mobile menu, the countdown, scroll reveals and count-up numbers, the airflow lines on the home page, the photo lightbox and click-to-copy emails. The FAQ on the join page uses plain `<details>` tags, so it works without any script.
+- `assets/js/home.js` is only for the home page. It brings the headline in letter by letter and draws the 3D plane next to the subteam list. On a computer that section locks in place while you scroll through the subteams, on phones the plane just turns. The `poses` list near the bottom sets what the plane does for each subteam, in the same order as the list in `index.html`. It's a generic plane, not our real design, so nothing about the current season leaks.
+- `assets/js/vendor/` holds [GSAP](https://gsap.com) 3.15.1 with its ScrollTrigger and SplitText plugins, which `home.js` needs. It's free to use under their standard license. Don't edit these files, replace them if you want a newer version.
 - `assets/img/` holds every photo, sorted by section. Keep new photos under about 1600px wide and saved as JPEG so the site stays fast.
 - `assets/docs/` holds the sponsorship deck PDF that the sponsorship page embeds and links.
 - `assets/brand/` holds the logo as SVG: mark only, horizontal and stacked lockups, each in white (for dark backgrounds) and black (for light), plus single-colour versions for print or embroidery. Use these for shirts, the deck and social posts.
@@ -42,6 +44,14 @@ Shared files live in `assets/`:
 **Change sponsorship levels.** The tier cards and the entitlement table are both in `sponsorship.html`. Replace the PDF in `assets/docs/` with the same filename when a new deck is ready, or update the filename in `sponsorship.html` and the footer of every page.
 
 **Change the season dates.** Search for `2027` across the HTML files. The timeline lives in `competition.html`. Move the `now` class to whichever timeline step the team is on (there are timelines on `about.html`, `competition.html` and `events.html`). The notice bar at the top of the home page hides itself after the date in its `data-until`.
+
+## Privacy: no trackers
+
+Right now the site sets no cookies, has no analytics or ad pixels, and doesn't load anything from another company when a page opens. That's why there's no cookie banner, there's nothing to ask permission for.
+
+Please keep it that way. If the team ever wants Google Analytics, a Meta or TikTok pixel, or an embedded YouTube, Instagram or map box, it can't load until the visitor clicks accept, and that means adding a real consent banner first. A banner that shows up while the tracker is already running doesn't count. Normal links to other sites are fine, since nothing loads until someone clicks.
+
+To check, open the page in a private window, open the browser dev tools, go to the Network tab and reload. Everything in the list should come from `www.coloradodbf.org`.
 
 ## Running it locally
 

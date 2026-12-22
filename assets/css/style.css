@@ -9,6 +9,15 @@
 
    Rough order: base, nav, headers, sections, components, footer, motion. */
 
+/* fonts. these live in assets/fonts on purpose, so no page has to call
+   Google Fonts (or anyone else) when it loads */
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/plex-sans-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/plex-sans-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/plex-sans-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("../fonts/plex-sans-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
 :root {
   --bg: #0b0b0c;
   --bg-alt: #121213;
@@ -127,7 +136,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .menu a { color: var(--text-2); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 11px; }
 .menu a:hover { color: var(--text); }
 .menu a[aria-current="page"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
-.menu .btn { margin-left: 12px; color: #141414; padding: 9px 16px; }
+.menu .btn { margin-left: 12px; color: #141414; padding: 9px 16px; white-space: nowrap; }
 .menu .btn:hover { background: var(--gold-light); color: #141414; }
 .menu-toggle { display: none; background: none; border: 1px solid var(--rule-light); color: var(--text); border-radius: var(--r); padding: 8px 12px; font: 600 14px var(--body); cursor: pointer; }
 .mobile-menu { display: none; }
@@ -264,6 +273,27 @@ a.box .more { display: inline-block; margin-top: 12px; color: var(--link); font-
 .subteams a:hover h3 { color: var(--gold); }
 .subteams a:hover img { filter: none; opacity: 1; transform: scale(1.06); }
 @media (max-width: 860px) { .subteams a { grid-template-columns: 44px minmax(0, 1fr) 96px; gap: 6px 16px; } .subteams p { grid-column: 2; grid-row: 2; } .subteams img { grid-column: 3; grid-row: 1 / span 2; width: 96px; height: 72px; filter: none; opacity: 1; } .subteams a::before { grid-row: 1 / span 2; align-self: start; padding-top: 10px; } }
+
+/* the 3D plane next to the subteam list. home.js draws it and adds .has-rig,
+   so without script the list just looks normal. On big screens it also adds
+   .is-locked while the section is stuck in place */
+.rig { display: none; margin: 0 0 28px; }
+.has-rig .rig { display: block; }
+.rig canvas { display: block; width: 100%; height: clamp(230px, 52vw, 460px); }
+.rig figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.is-locked { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 0 clamp(24px, 4vw, 64px); height: calc(100vh - 70px); padding: 28px 0 24px; }
+.is-locked .head-row { grid-column: 1 / -1; margin-bottom: 12px; }
+.is-locked .rig { grid-column: 2; grid-row: 2; margin: 0; min-height: 0; display: flex; flex-direction: column; }
+.is-locked .rig canvas { flex: 1; min-height: 0; height: 0; }
+.is-locked .subteams { grid-column: 1; grid-row: 2; align-self: center; }
+.is-locked .subteams a { grid-template-columns: 38px minmax(0, 1fr); gap: 0; padding: clamp(8px, 1.3vh, 15px) 0; align-items: baseline; }
+.is-locked .subteams > a > div { display: block; }
+.is-locked .subteams img { display: none; }
+.is-locked .subteams h3 { font-size: clamp(25px, 2.5vw, 36px); color: var(--muted); }
+.is-locked .subteams p { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .35s var(--ease), opacity .25s; }
+.is-locked .subteams .is-on h3, .is-locked .subteams a:hover h3 { color: var(--gold); }
+.is-locked .subteams .is-on::before { color: var(--gold); }
+.is-locked .subteams .is-on p { max-height: 5em; opacity: 1; padding-top: 6px; }
 
 /* subteam write-ups on the about page */
 .team-block { display: grid; grid-template-columns: 340px 1fr; gap: clamp(24px, 4vw, 52px); padding: 40px 0; border-top: 1px solid var(--rule); }
@@ -473,7 +503,8 @@ td.c, th.c { text-align: center; }
 /* ------------------------------------------------------------------
    motion
    Kept on purpose to a few things: the hero coming in, photos wiping
-   open as you reach them, the timeline filling in. Text just sits there.
+   open as you reach them, the timeline filling in, and the 3D plane on the
+   home page (that one is in home.js). Other text just sits there.
    Reduced motion turns all of it off.
    ------------------------------------------------------------------ */
 @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
@@ -486,9 +517,10 @@ td.c, th.c { text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   .hero__photo img, .page-head__photo img { animation: settle 2.4s var(--ease) both; }
   .hero h1 .ln { overflow: hidden; padding-bottom: .02em; }
-  .hero h1 .ln > span { display: inline-block; animation: rise 1s var(--ease) both; }
-  .hero h1 .ln:nth-child(2) > span { animation-delay: .08s; }
-  .hero h1 .ln:nth-child(3) > span { animation-delay: .16s; }
+  /* home.js brings the headline in letter by letter. if that script never
+     shows up, the headline appears by itself after 1.6s */
+  .hero h1 .ln > span { display: inline-block; animation: fade .3s 1.6s both; }
+  .hero h1.is-split .ln > span { animation: none; }
   .hero p, .hero .buttons { animation: fade 1s .4s both; }
   .hud { animation: fade 1s .6s both; }
   .page-head h1 { animation: rise .9s var(--ease) both; }
