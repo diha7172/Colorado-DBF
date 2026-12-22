@@ -308,9 +308,20 @@
 
   if (!plane) return;
 
-  // keeps the prop turning, only while the plane is on screen
+  // keeps the prop turning, only while the plane is on screen. while the
+  // plane is moving it redraws every frame; when it's just sitting there with
+  // the prop turning, 30 frames a second is plenty and leaves the browser
+  // more room for scrolling
+  var KEYS = Object.keys(plane.state);
+  function poseKey() { var s = plane.state, out = ""; for (var i = 0; i < KEYS.length; i++) out += s[KEYS[i]] + ","; return out; }
   function spinWhileVisible() {
-    var tick = function (time) { plane.draw(time); };
+    var lastPose = "", lastTime = -1;
+    var tick = function (time) {
+      var now = poseKey();
+      if (now === lastPose && time - lastTime < 1 / 30 - 0.002) return;
+      lastPose = now; lastTime = time;
+      plane.draw(time);
+    };
     var on = false;
     var watch = new IntersectionObserver(function (e) {
       var show = e[e.length - 1].isIntersecting;
