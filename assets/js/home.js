@@ -173,7 +173,7 @@
       ctx.stroke();
     }
 
-    var WORDS = "YOUR LOGO HERE";
+    var WORDS = "COLORADO DBF";
     function bannerAt(u, v, time) { return [-86 + u * 46, Math.sin(u * 7 + time * 2.4) * 1.3 * (1 - u * 0.7), -4.6 + v * 10]; }
     function drawBanner(time) {
       var a = state.banner, i, q;
