@@ -1,6 +1,6 @@
 # Colorado Design Build Fly website
 
-Source for [coloradodbf.org](https://www.coloradodbf.org), the site for the University of Colorado Boulder AIAA Design/Build/Fly team.
+Source for [coloradodbf.org](https://www.coloradodbf.org), the site for Colorado Design Build Fly, a recognized student organization at the University of Colorado Boulder that competes in AIAA Design/Build/Fly.
 
 Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install. Edit a file, push, and GitHub Pages redeploys it.
 
@@ -15,15 +15,15 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 | `events.html` | Meeting types, calendar links, what a season looks like |
 | `resources.html` | Software, shop trainings, Teams / Overleaf / GitHub |
 | `sponsorship.html` | Partnership levels, in-kind needs, where money goes, the deck, partner logos |
-| `join.html` | Four-step join flow, what to expect, FAQ |
+| `join.html` | How to join (Teams, not the old interest form, which is closed), what to expect, FAQ |
 | `contact.html` | Team inbox, leadership, advisors, socials |
-| `404.html` | Not-found page |
+| `404.html` | Not-found page. Its links start with `/` so it works at any address |
 
 Shared files live in `assets/`:
 
 - `assets/css/style.css` is the whole stylesheet. Colours and fonts are variables at the top. Headings use Archivo (narrowed with `font-stretch`), body text uses IBM Plex Sans and small labels use IBM Plex Mono. The font files are in `assets/fonts/`, so nothing loads from Google. Add `section--paper` to any `<section>` to flip it to the light cream colour; everything inside adapts on its own. The animation lives in the "motion" section near the bottom. It's kept to the hero, photos opening up as you scroll to them, the timelines and the 3D plane on the home page, and it switches off for anyone who has reduced motion turned on.
 - `assets/js/main.js` handles the mobile menu, the countdown, scroll reveals and count-up numbers, the airflow lines on the home page, the photo lightbox and click-to-copy emails. The FAQ on the join page uses plain `<details>` tags, so it works without any script.
-- `assets/js/home.js` is only for the home page. It brings the headline in letter by letter and draws the 3D plane next to the subteam list. On a computer that section locks in place while you scroll through the subteams, on phones the plane just turns. The `poses` list near the bottom sets what the plane does for each subteam, in the same order as the list in `index.html`. It's a generic plane, not our real design, so nothing about the current season leaks.
+- `assets/js/home.js` is only for the home page. It brings the headline in letter by letter and draws the 3D plane next to the subteam list. On a computer that section locks in place while you scroll through the subteams, on phones the plane just turns. The `poses` list near the bottom sets what the plane does for each subteam, in the same order as the list in `index.html`. It's a generic plane, so nothing about our current design is on the site. Keep it that way.
 - `assets/js/vendor/` holds [GSAP](https://gsap.com) 3.15.1 with its ScrollTrigger and SplitText plugins, which `home.js` needs. It's free to use under their standard license. Don't edit these files, replace them if you want a newer version.
 - `assets/img/` holds every photo, sorted by section. Keep new photos under about 1600px wide and saved as JPEG so the site stays fast.
 - `assets/docs/` holds the sponsorship deck PDF that the sponsorship page embeds and links.
@@ -33,7 +33,7 @@ Shared files live in `assets/`:
 
 **Update leadership.** Open `team.html`, `contact.html`, `about.html` (the org chart) and the leads grid on `index.html`, find the person's block, and change the name, role and email. Photos go in `assets/img/leads/` as square JPEGs.
 
-**Post a season update.** The "What's been going on" list on `index.html` is a plain `<ul class="news">`. Copy one `<li>`, change the date and text, and put it at the top. Keep three or four, delete the oldest.
+**Post a season update.** The "Season updates" list on `index.html` is a plain `<ul class="news">`. Copy one `<li>`, change the date and text, and put it at the top. Keep three or four, delete the oldest.
 
 **Bump the "Last updated" date.** It's in the footer of every page. Search for `Last updated` and change the month.
 
@@ -44,6 +44,18 @@ Shared files live in `assets/`:
 **Change sponsorship levels.** The tier cards and the entitlement table are both in `sponsorship.html`. Replace the PDF in `assets/docs/` with the same filename when a new deck is ready, or update the filename in `sponsorship.html` and the footer of every page.
 
 **Change the season dates.** Search for `2027` across the HTML files. The timeline lives in `competition.html`. Move the `now` class to whichever timeline step the team is on (there are timelines on `about.html`, `competition.html` and `events.html`). The notice bar at the top of the home page hides itself after the date in its `data-until`.
+
+## Writing and CU rules
+
+Keep the writing plain. Say what the team does in short sentences, the way other DBF teams do. No jokes, slogans or hype, and don't describe a photo as something it isn't.
+
+We're a recognized student organization, so the [RSO agreement](https://www.colorado.edu/involvement/media/1384) applies to the site too:
+
+- Every page says we're a student organization and don't represent the University. Leave that line in the footer.
+- Don't put the University name before ours. "Design/Build/Fly at CU Boulder" is fine, "CU Boulder Design/Build/Fly" isn't.
+- No interlocking CU without approval, and no Ralphie or athletics logos at all. Logos get reviewed through studentorganizations@colorado.edu.
+- Only use photos we took or have permission to use, and only use a sponsor's logo if they said yes.
+- Results and numbers have to match what AIAA published. The same goes for the sponsorship packet.
 
 ## Privacy: no trackers
 
