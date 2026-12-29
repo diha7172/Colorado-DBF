@@ -60,7 +60,9 @@ We're a recognized student organization, so the [RSO agreement](https://www.colo
 
 ## Privacy: no trackers
 
-Right now the site sets no cookies, has no analytics or ad pixels, and doesn't load anything from another company when a page opens. That's why there's no cookie banner, there's nothing to ask permission for.
+Right now the site sets no cookies, has no analytics or ad pixels, and doesn't load anything from another company when a page opens. That's why nobody has to accept cookies, there's nothing to ask permission for.
+
+The small privacy notice in the corner comes from `main.js`. It only tells people what the site does and links to `privacy.html`. Closing it saves `privacy-notice` in the browser's local storage so it doesn't come back on every page. That's the only thing the site saves. It is not a consent banner, so it doesn't cover you if you add a tracker.
 
 Please keep it that way. If the team ever wants Google Analytics, a Meta or TikTok pixel, or an embedded YouTube, Instagram or map box, it can't load until the visitor clicks accept, and that means adding a real consent banner first. A banner that shows up while the tracker is already running doesn't count. Normal links to other sites are fine, since nothing loads until someone clicks.
 

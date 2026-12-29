@@ -7,6 +7,7 @@
    - airflow lines on the home hero
    - photo lightbox
    - click-to-copy emails on the contact page
+   - privacy notice on the first visit
    - footer year */
 (function () {
   "use strict";
@@ -198,6 +199,26 @@
       });
     });
   });
+
+  // privacy notice, shown until someone closes it. it only tells people what
+  // the site does, it isn't asking for consent. closing it saves one setting in
+  // the browser so it stays closed, and privacy.html mentions that setting
+  var policy = document.querySelector('.footer__bottom a[href$="privacy.html"]');
+  var closed = false;
+  try { closed = localStorage.getItem("privacy-notice") === "closed"; } catch (e) { /* storage is blocked */ }
+  if (policy && !closed && page !== "privacy.html") {
+    var tip = document.createElement("section");
+    tip.className = "privacy-pop";
+    tip.setAttribute("aria-label", "Privacy notice");
+    tip.innerHTML = '<p>This site doesn\'t use cookies or track you. <a>Privacy and terms</a></p><button class="btn btn--small" type="button">Got it</button>';
+    tip.querySelector("a").href = policy.getAttribute("href");
+    tip.querySelector("button").addEventListener("click", function () {
+      try { localStorage.setItem("privacy-notice", "closed"); } catch (e) { /* it'll show again next page */ }
+      tip.remove();
+    });
+    // near the top of the page so keyboard and screen reader users reach it first
+    document.body.insertBefore(tip, document.querySelector(".nav"));
+  }
 
   all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
