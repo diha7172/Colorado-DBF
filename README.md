@@ -17,7 +17,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework, nothing to install.
 | `sponsorship.html` | Partnership levels, in-kind needs, where money goes, the deck, partner logos |
 | `join.html` | How to join (Teams, not the old interest form, which is closed), what to expect, FAQ |
 | `contact.html` | Team inbox, leadership, advisors, socials |
-| `privacy.html` | What the site collects (nothing), what GitHub logs, photo requests, and the terms. Linked in every footer |
+| `privacy.html` | Privacy Policy, Terms of Use and accessibility contact. Linked in every footer |
 | `404.html` | Not-found page. Its links start with `/` so it works at any address |
 
 Shared files live in `assets/`:
@@ -66,7 +66,7 @@ The small privacy notice in the corner comes from `main.js`. It only tells peopl
 
 Please keep it that way. If the team ever wants Google Analytics, a Meta or TikTok pixel, or an embedded YouTube, Instagram or map box, it can't load until the visitor clicks accept, and that means adding a real consent banner first. A banner that shows up while the tracker is already running doesn't count. Normal links to other sites are fine, since nothing loads until someone clicks.
 
-`privacy.html` tells visitors all of this, so it has to stay true. A privacy page that says one thing while the site does another is worse than not having one. If you add a form, analytics, an embed or anything else that touches visitor data, or move off GitHub Pages, change that page and the date at the top in the same commit. People can also use it to ask for a photo to come down, to have their emails deleted or to report an accessibility problem, so whoever runs dbf@colorado.edu needs to answer those.
+`privacy.html` tells visitors all of this, so it has to stay true. A privacy page that says one thing while the site does another is worse than not having one. If you add a form, analytics, an embed or anything else that touches visitor data, or move off GitHub Pages, change that page and the effective date in the same commit. It's written in the usual policy style, so the "keep it plain" rule above is looser there. People can also use it to ask for a photo to come down, to have their emails deleted or to report an accessibility problem, so whoever runs dbf@colorado.edu needs to answer those.
 
 To check, open the page in a private window, open the browser dev tools, go to the Network tab and reload. Everything in the list should come from `www.coloradodbf.org`.
 

@@ -201,8 +201,11 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .page-head .lead { margin-top: 22px; color: #d6d3ca; }
 /* no photo behind the title, for pages that are just text (privacy.html) */
 .page-head--plain { padding: clamp(56px, 7vw, 96px) 0; }
-.legal h3 { margin-top: 28px; }
-.legal p { margin-top: 8px; color: var(--text-2); }
+.page-head--plain h1 { max-width: 18ch; font-size: clamp(42px, 6vw, 80px); }
+.legal { max-width: 74ch; }
+.legal + .legal { margin-top: 72px; }
+.legal h3 { margin-top: 32px; }
+.legal p { margin-top: 10px; color: var(--text-2); }
 .crumbs { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .crumbs a { color: var(--text-2); }
 
