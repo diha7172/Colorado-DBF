@@ -187,6 +187,10 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .page-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--bg) 2%, rgba(11,11,12,.5) 60%, rgba(11,11,12,.78)); }
 .page-head h1 { max-width: 14ch; font-size: clamp(54px, 8vw, 116px); color: #fff; }
 .page-head .lead { margin-top: 22px; color: #d6d3ca; }
+/* no photo behind the title, for pages that are just text (privacy.html) */
+.page-head--plain { padding: clamp(56px, 7vw, 96px) 0; }
+.legal h3 { margin-top: 28px; }
+.legal p { margin-top: 8px; color: var(--text-2); }
 .crumbs { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .crumbs a { color: var(--text-2); }
 
