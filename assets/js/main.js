@@ -210,7 +210,7 @@
     var tip = document.createElement("section");
     tip.className = "privacy-pop";
     tip.setAttribute("aria-label", "Privacy notice");
-    tip.innerHTML = '<p>This site doesn\'t use cookies or track you. <a>Privacy and terms</a></p><button class="btn btn--small" type="button">Got it</button>';
+    tip.innerHTML = '<p>This website does not use cookies. Read our <a>Privacy Policy</a>.</p><button class="btn btn--small" type="button">OK</button>';
     tip.querySelector("a").href = policy.getAttribute("href");
     tip.querySelector("button").addEventListener("click", function () {
       try { localStorage.setItem("privacy-notice", "closed"); } catch (e) { /* it'll show again next page */ }
