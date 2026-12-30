@@ -1,11 +1,12 @@
 /* Colorado DBF site script. No libraries.
    - mobile menu
-   - highlights the current page in the nav
+   - highlights the current page in the nav, and the current section in the
+     "on this page" links
    - hides the home page notice after its date
    - fly-off countdown
    - scroll reveals and count-up numbers
    - airflow lines on the home hero
-   - photo lightbox
+   - photo lightbox with next and previous
    - click-to-copy emails on the contact page
    - privacy notice on the first visit
    - footer year */
@@ -16,16 +17,26 @@
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   document.documentElement.classList.add("js");
 
-  // mobile menu
+  // mobile menu. it's fixed to the screen, so it has to start wherever the
+  // bottom of the nav bar is right now (lower down if the notice bar is showing)
   var toggle = document.querySelector(".menu-toggle");
   var mobile = document.getElementById("mobile-menu");
   if (toggle && mobile) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") !== "true";
+    var setMenu = function (open) {
+      if (open) mobile.style.setProperty("--menu-top", Math.max(0, document.querySelector(".nav").getBoundingClientRect().bottom) + "px");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.textContent = open ? "Close" : "Menu";
       mobile.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("menu-open", open);
+      // the page behind the menu shouldn't get keyboard focus
+      all("main, .footer, .notice, .privacy-pop").forEach(function (el) { el.inert = open; });
+    };
+    toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mobile.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
     });
+    mobile.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    window.matchMedia("(min-width: 981px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
   }
 
   // current page in the nav
@@ -33,6 +44,29 @@
   all(".menu a, .mobile-menu a").forEach(function (a) {
     if (a.getAttribute("href") === page) a.setAttribute("aria-current", "page");
   });
+
+  // "on this page" links: mark the last section whose top has passed the bar
+  var jump = document.querySelector(".jump");
+  if (jump) {
+    var links = all("a", jump), row = jump.querySelector(".wrap"), current = null, queued = false;
+    var spots = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var mark = function () {
+      queued = false;
+      var line = jump.getBoundingClientRect().bottom + 40, on = null;
+      spots.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) on = links[i]; });
+      if (on === current) return;
+      if (current) current.removeAttribute("aria-current");
+      current = on;
+      if (!on) return;
+      on.setAttribute("aria-current", "true");
+      // on phones the row scrolls sideways, so keep the marked link in view
+      row.scrollTo({ left: on.offsetLeft - row.offsetLeft - 40, behavior: calm ? "auto" : "smooth" });
+    };
+    var ask = function () { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    mark();
+  }
 
   // anything with data-until disappears once that date has passed
   all("[data-until]").forEach(function (el) {
@@ -160,27 +194,37 @@
     }
   }
 
-  // lightbox for any link with class "zoom"
+  // lightbox for any link with class "zoom". the arrow keys or the buttons go
+  // through the other photos on the page
   var zooms = all("a.zoom");
   if (zooms.length && window.HTMLDialogElement) {
-    var box = document.createElement("dialog");
+    var box = document.createElement("dialog"), at = 0, many = zooms.length > 1;
     box.className = "lightbox";
-    box.innerHTML = '<button type="button">Close</button><img alt=""><p></p>';
+    box.setAttribute("aria-label", "Photo");
+    box.innerHTML = '<button type="button" data-do="close">Close</button><img alt=""><p class="lightbox__caption"></p>' +
+      (many ? '<p class="lightbox__count" aria-live="polite"></p><button type="button" class="lightbox__step lightbox__step--prev" data-do="-1">Previous</button><button type="button" class="lightbox__step lightbox__step--next" data-do="1">Next</button>' : "");
     document.body.appendChild(box);
-    var big = box.querySelector("img"), cap = box.querySelector("p");
-    box.querySelector("button").addEventListener("click", function () { box.close(); });
-    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
-    zooms.forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var img = a.querySelector("img");
-        var fig = a.closest("figure");
-        var text = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : (img ? img.alt : "");
-        big.src = a.getAttribute("href");
-        big.alt = img ? img.alt : "";
-        cap.textContent = text;
-        box.showModal();
-      });
+    var big = box.querySelector("img"), cap = box.querySelector(".lightbox__caption"), count = box.querySelector(".lightbox__count");
+    var showPhoto = function (i) {
+      at = (i + zooms.length) % zooms.length;
+      var a = zooms[at], img = a.querySelector("img"), fig = a.closest("figure");
+      var text = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : (img ? img.alt : "");
+      big.src = a.getAttribute("href");
+      big.alt = img ? img.alt : "";
+      cap.textContent = text;
+      if (count) count.textContent = (at + 1) + " of " + zooms.length;
+    };
+    box.addEventListener("click", function (e) {
+      var what = e.target.getAttribute("data-do");
+      if (e.target === box || what === "close") box.close();
+      else if (what) showPhoto(at + Number(what));
+    });
+    box.addEventListener("keydown", function (e) {
+      if (many && e.key === "ArrowRight") showPhoto(at + 1);
+      if (many && e.key === "ArrowLeft") showPhoto(at - 1);
+    });
+    zooms.forEach(function (a, i) {
+      a.addEventListener("click", function (e) { e.preventDefault(); showPhoto(i); box.showModal(); });
     });
   }
 
