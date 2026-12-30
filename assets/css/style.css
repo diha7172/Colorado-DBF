@@ -121,7 +121,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .btn--line { background: transparent; color: var(--text); border-color: var(--rule-light); }
 .btn--line:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
 /* over a photo it needs something dark behind it */
-.hero .btn--line:not(:hover), .page-head .btn--line:not(:hover) { background: rgba(11,11,12,.6); border-color: rgba(255,255,255,.35); }
+.hero .btn--line:not(:hover), .page-head .btn--line:not(:hover) { background: rgba(11,11,12,.75); border-color: rgba(255,255,255,.35); }
 .btn--small { padding: 9px 15px; font-size: 14px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
@@ -148,7 +148,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 
 /* nav */
 .nav { position: sticky; top: 0; z-index: 100; background: rgba(11,11,12,.92); border-bottom: 1px solid var(--rule); }
-@supports (backdrop-filter: blur(1px)) { .nav { background: rgba(11,11,12,.8); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); } }
+/* no backdrop blur on purpose: re-blurring the page under a sticky bar on
+   every scroll frame is costly and made scrolling choppy */
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); gap: 20px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
 .brand:hover { color: var(--text); }
@@ -195,7 +196,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 
 /* home hero */
 .hero { position: relative; min-height: min(92vh, 900px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
-.hero__photo { position: absolute; inset: 0; z-index: -2; }
+.hero__photo { position: absolute; inset: 0; z-index: -2; will-change: transform; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(11,11,12,.6), rgba(11,11,12,.3) 45%, rgba(11,11,12,.1) 80%), linear-gradient(to right, rgba(11,11,12,.86), rgba(11,11,12,.6) 38%, transparent 72%); }
 @media (max-width: 1080px) { .hero::before { background: linear-gradient(to top, rgba(11,11,12,.86) 50%, rgba(11,11,12,.4)); } }
